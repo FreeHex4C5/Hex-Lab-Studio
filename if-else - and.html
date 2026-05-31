@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hex Lab</title>
+    <style>
+
+      body { 
+        font-family: Arial, sans-serif; 
+        text-align: center; 
+        margin-top: 40px; 
+        background: #f5f7fa; 
+      }
+      
+      #answer{
+        padding: 12px 15px; 
+        width: 220px; 
+        border: 2px solid #d0d7de; 
+        border-radius: 8px; 
+        font-size: 16px; 
+        transition: 0.2s;
+      }
+
+      button {
+         padding: 12px 20px; 
+         margin-left: 10px; 
+         background: #4a90e2; 
+         color: white; 
+         border: none; 
+         border-radius: 8px; 
+         font-size: 16px; 
+         cursor: pointer; 
+         transition: 0.2s; 
+        }
+
+        #result { 
+          margin-top: 20px; 
+          font-size: 18px; 
+          color: #333; 
+        }
+    </style>
+</head>
+<body>
+  <h3>Do You Need Some Water?</h3>
+
+  <input id="answer" type="text" placeholder="yes/no">
+  <div>
+    <label><input name="hasBottle" type="radio" value="yes">yes</label>
+    <label><input name="hasBottle" type="radio" value="no">no </label>
+  </div>
+
+  <p id="result"></p>
+
+  <button onclick="check()">submit</button>
+    <script>
+     function check()
+     {
+
+      let answerInput = document.getElementById('answer').value;
+      let radioButtons = document.querySelector('input[name="hasBottle"]:checked');
+      
+       if(answerInput === 'yes' && radioButtons.value === 'yes') {
+        document.getElementById('result').innerText = 'Great! Water is good for you.';
+      } else if(answerInput === 'no' && radioButtons.value === 'no') {
+        document.getElementById('result').innerText = 'Okay! Maybe later.';
+      } else {
+        document.getElementById('result').innerText = 'You didn’t say anything!';
+      }
+
+
+
+  //     if (document.getElementById('answer').value === 'yes') {
+  //   document.getElementById('result').innerText = 'Great! Water is good for you.';
+  // } else if (document.getElementById('answer').value === 'no') {
+  //   document.getElementById('result').innerText = 'Okay! Maybe later.';
+  // } else {
+  //   document.getElementById('result').innerText = 'You didn’t say anything!';
+  // }
+     }
+    </script>
+</body>
+</html>
