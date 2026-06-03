@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Users List</title>
+    <style>
+      body{font-family:Tahoma, Arial;padding:20px}
+      table{border-collapse:collapse;width:100%}
+      th,td{border:1px solid #ddd;padding:8px;text-align:left}
+      th{background:#f2f2f2}
+    </style>
+  </head>
+  <body>
+    <h2>User List</h2>
+    <div id="info"></div>
+    <table id="users-table">
+      <thead>
+        <tr><th>id</th><th>name</th><th>email</th><th>phone</th><th>city</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script>
+      async function loadUsers(){
+        const info = document.getElementById('info');
+        try{
+          info.textContent = 'Loading...';
+          const res = await fetch('/users');
+          if(!res.ok) throw new Error('Network response was not ok');
+          const users = await res.json();
+          info.textContent = `Count All: ${users.length}`;
+          const tbody = document.querySelector('#users-table tbody');
+          tbody.innerHTML = '';
+          users.forEach(u => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${u.id}</td><td>${u.name}</td><td>${u.email}</td><td>${u.phone}</td><td>${u.city}</td>`;
+            tbody.appendChild(tr);
+          });
+        }catch(err){
+          info.textContent = 'Error fetching data';
+        }
+      }
+      loadUsers();
+    </script>
+  </body>
+</html>

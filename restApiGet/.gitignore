@@ -1,0 +1,11 @@
+node_modules/
+env/
+.env
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dist/
+.DS_Store
+coverage/
+*.log
+contacts.txt
